@@ -1,4 +1,3 @@
-package newnewclass;
 
 public class Queue {
 	
