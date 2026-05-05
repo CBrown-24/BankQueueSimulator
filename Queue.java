@@ -28,7 +28,7 @@ class Queue {
      
      dequeue() 
 }
-=======
+
 package newnewclass;
 
 class Node {
