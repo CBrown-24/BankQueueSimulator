@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bank Queue Simulator</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>Bank Queue Simulator Metrics</h1>
+
+<h2>Average Wait Time</h2>
+<p id="avgWait">--</p>
+
+<h2>Wait Time per Customer</h2>
+<ul id="customerList"></ul>
+
+<h2>Queue Length Over Time</h2>
+<canvas id="queueChart"></canvas>
+
+<script>
+fetch("results.json")
+  .then(response => response.json())
+  .then(data => {
+    // Average wait time
+    document.getElementById("avgWait").textContent =
+      data.averageWaitTime.toFixed(2) + " minutes";
+
+    // Customer wait times
+    const list = document.getElementById("customerList");
+    data.customers.forEach(c => {
+      const li = document.createElement("li");
+      li.textContent = `Customer ${c.id}: ${c.waitTime} minutes`;
+      list.appendChild(li);
+    });
+
+    // Queue length chart
+    const ctx = document.getElementById("queueChart");
+    new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: data.queueLengthTimeline.map(p => p.time),
+        datasets: [{
+          label: "Queue Length",
+          data: data.queueLengthTimeline.map(p => p.length),
+          borderColor: "blue",
+          fill: false
+        }]
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
