@@ -20,3 +20,5 @@
 - The Java program performs the discrete-event simulation and collects performance metrics.
 - The results are exported as a JSON file.
 - A lightweight HTML/JavaScript interface reads this file and visualizes the metrics, separating simulation logic from presentation.
+
+- Queue.java  →  writes results.json  →  index.html reads it via fetch()
