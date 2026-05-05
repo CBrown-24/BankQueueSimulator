@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 package newnewclass;
 
 class Node {
@@ -58,4 +58,4 @@ class Queue {
      
      dequeue() 
 }
->>>>>>> 890ef7fc2f6a3f46e7553ac57f941b63a15ba5c1
+
